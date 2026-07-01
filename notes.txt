@@ -1,0 +1,145 @@
+======================================================================================================
+                  🚀 TODAY'S JS SESSION STUDY NOTES (HINGLISH NOTES) 🚀
+======================================================================================================
+
+Hey! Aaj humne JS ke base foundations ko cover kiya. Yeh notes aapko interview aur concept clearing
+dono me bohot help karenge. Dil laga ke padhna! 💻🔥
+
+------------------------------------------------------------------------------------------------------
+TOPIC 1: VARIABLES & KEYWORDS (let, const, var)
+------------------------------------------------------------------------------------------------------
+👉 Definition in Hinglish:
+   Variables samajh lo ek "Dibba" (Container) hain jisme hum apna data/value store karke rakhte hain
+   taki baad me use kar sakein.
+   JS me pehle sirf 'var' hota tha, par modern JS (ES6 - 2015) me 'let' aur 'const' aaye.
+
+👉 Key Points to Remember:
+   1. var: Purana tareeqa. Re-declare bhi ho sakta hai aur Re-assign bhi ho sakta hai. Block scope
+      ko nahi manta (yeh function scoped hota hai).
+   2. let: Modern tareeqa. Re-assign ho sakta hai (value badal sakte hain) par ek scope me 
+      Re-declare nahi ho sakta. Yeh block-scoped (`{}`) hota hai.
+   3. const: Iski value ek baar set kar di to bilkul change (Re-assign) nahi ho sakti, aur isse 
+      declare karte hi value dena zaroori hai. Yeh bhi block-scoped hota hai.
+   4. Naming Convention: JS me hum hamesha camelCase use karte hain (jaise: productPrice, firstName).
+      Variable name number se start nahi ho sakta (e.g., `let 1name` is INVALID).
+
+🔥 Tricky Interview Questions (Yahan stuck ho sakte ho!):
+   Q1. Kya `const` se bane Array ya Object ki values ko modify kiya ja sakta hai?
+       👉 Answer: YES! Const variable ka reference lock karta hai, andar ki values ko nahi.
+          Example:
+          const details = { price: 100 };
+          details.price = 200; // Yeh bilkul WORK karega!
+          details = { price: 300 }; // Error! Kyunki pure object ko re-assign nahi kar sakte.
+   Q2. Temporal Dead Zone (TDZ) kya hota hai?
+       👉 Answer: `let` aur `const` hoisting ke time memory me space to le lete hain par initialize 
+          nahi hote. Jab tak execution unke line tak nahi pahunchta, tab tak unko access karne par 
+          "ReferenceError" aati hai. Isi space-time area ko TDZ kehte hain.
+
+📝 Practice Tasks:
+   - Task 1: Ek variable banao `const appTheme = 'dark'` aur use change karne ki koshish karo. Dekho kya error aata hai.
+   - Task 2: Ek const array banao aur usme `.push()` se naya element daalo. Dekho error aata hai ya chal jata hai.
+
+------------------------------------------------------------------------------------------------------
+TOPIC 2: DATA TYPES (Primitive vs Non-Primitive)
+------------------------------------------------------------------------------------------------------
+👉 Definition in Hinglish:
+   JS me data kis type ka hai, yeh specify karne ke liye Data Types hote hain. Do main categories hain:
+   1. Primitive (Single value store karte hain, immutable hote hain):
+      - Number (12, 34.5)
+      - String ('Amit', "Singh", `Samsung`)
+      - Boolean (true/false)
+      - Undefined (Variable bana diya par value dena bhool gaye)
+      - Null (Intentional empty value - "kuch nahi hai")
+      - BigInt (Bohot bade numbers ke liye)
+      - Symbol (Unique identifier)
+   2. Non-Primitive / Reference Types (Multiple values ka collection):
+      - Array (Ordered list, like `['amit', true, 1]`)
+      - Object (Key-Value pairs, like `{ brand: 'Apple', price: 90000 }`)
+
+👉 Key Points to Remember:
+   1. Primitive types pass-by-value hote hain aur inki copy banti hai.
+   2. Non-primitive types pass-by-reference hote hain aur yeh memory me same address point karte hain.
+
+🔥 Tricky Interview Questions (Yahan stuck ho sakte ho!):
+   Q1. `typeof null` kya hota hai? Aur yeh aisa kyun hai?
+       👉 Answer: `typeof null` ka output `"object"` hota hai. Yeh JS ka sabse bada aur purana BUG hai!
+          Isse backward compatibility ke chakkar me fix nahi kiya gaya.
+   Q2. `null` aur `undefined` me kya difference hai?
+       👉 Answer: `undefined` matlab variable declare kiya par value assign nahi ki (JS khud default 
+          me deta hai). `null` ek deliberate assignment hai jiska matlab hai "no value" ya "empty".
+   Q3. `typeof NaN` kya hota hai?
+       👉 Answer: `"number"`. NaN ka full form "Not-a-Number" hai par iska type fir bhi number hai!
+
+📝 Practice Tasks:
+   - Task: `let a = null; let b;` dono ka type console.log karvao aur check karo.
+
+------------------------------------------------------------------------------------------------------
+TOPIC 3: OPERATORS (Arithmetic, Assignment, Comparison, Logical, Unary)
+------------------------------------------------------------------------------------------------------
+👉 Definition in Hinglish:
+   Operators wo symbols hote hain jo variables aur values par operations perform karne ke kaam aate hain.
+   - Arithmetic: `+`, `-`, `*`, `/`, `%` (Remainder/Modulus), `**` (Power)
+   - Assignment: `=`, `+=`, `-=`, `*=`, `/=` (Value update karke save karna)
+   - Comparison: `==` (Loose - bina type check kiye), `===` (Strict - value aur type dono check karta hai)
+   - Logical: `&&` (AND - dono condition true ho), `||` (OR - koi ek true ho), `!` (NOT - invert/ulta karna)
+   - Unary/Increment-Decrement: `++` (badhana), `--` (ghatana)
+
+👉 Key Points to Remember:
+   1. `++z` (Pre-increment): Pehle value badhegi (+1), phir wo expression me use hogi.
+   2. `z++` (Post-increment): Pehle purani value use hogi, uske baad variable ki value badhegi.
+   3. Hamesha `===` use karo loose `==` ki jagah taaki bugs na aayen.
+
+🔥 Tricky Interview Questions (Yahan stuck ho sakte ho!):
+   Q1. `y++ + ++y` ka calculation kaise hota hai? Ek dry run karke samjhao.
+       👉 Dry Run Example (Let's say `let y = 13`):
+          Pehle line: `console.log(++y + y++);`
+          - Step 1: `++y` pre-increment hai. `y` 13 se 14 ban gaya. Expression me 14 use hua.
+          - Step 2: Plus `+` operator.
+          - Step 3: `y++` post-increment hai. `y` ki current value (14) use hogi expression me, aur uske baad `y` 15 ban jayega.
+          - Result: 14 + 14 = 28. (y ki final value 15 hai)
+          
+          Ab agla line: `console.log(y++ + ++y);` (Abhi `y` 15 hai)
+          - Step 1: `y++` post-increment hai. Current value (15) use hogi expression me, phir `y` badh kar 16 ho jayega.
+          - Step 2: Plus `+` operator.
+          - Step 3: `++y` pre-increment hai. `y` pehle 16 se 17 banega, aur expression me 17 use hoga.
+          - Result: 15 + 17 = 32. (y ki final value 17 hai)
+
+   Q2. Logical AND (`&&`) aur OR (`||`) short-circuiting kya hoti hai?
+       👉 Answer:
+          - `&&` pehli falsy value milte hi ruk jata hai aur wahi return kar deta hai. Agar sab truthy hain to last value deta hai.
+            Example: `'ritesh' && 5` -> Output: `5` (kyunki 'ritesh' truthy hai to aage badha aur 5 mila).
+          - `||` pehli truthy value milte hi ruk jata hai aur use return karta hai.
+            Example: `"" || "Guest"` -> Output: `"Guest"` (kyunki empty string falsy hai).
+
+📝 Practice Tasks:
+   - Task: Solve karo: `let a = 5; let result = a++ + ++a - a-- + --a;` result kya hoga aur `a` ki final value kya hogi?
+     (Hint: Dry-run karo step-by-step!)
+
+------------------------------------------------------------------------------------------------------
+TOPIC 4: TYPE CONVERSION & TYPE COERCION
+------------------------------------------------------------------------------------------------------
+👉 Definition in Hinglish:
+   - Type Conversion (Explicit): Jab hum khud force karke data type badalte hain, jaise `Number("12")` ya `String(true)`.
+   - Type Coercion (Implicit): Jab JavaScript engine background me khud hi automatic type convert kar deta hai calculations ke dauran.
+
+👉 Key Points to Remember:
+   1. Falsy Values (JS me sirf 7 values falsy hoti hain jo Boolean karne par `false` deti hain):
+      `false`, `0`, `-0`, `""` (empty string), `null`, `undefined`, `NaN`.
+      Inke alawa sab kuch TRUTHY hota hai (Jaise empty array `[]`, empty object `{}`, string `'0'`).
+
+🔥 Tricky Interview Questions (Yahan stuck ho sakte ho!):
+   Q1. Inke outputs kya honge aur kyun?
+       - `console.log(5 + '5')`  👉 Output: `"55"` (Plus `+` operator concatenate kar deta hai agar ek string ho).
+       - `console.log(5 - '2')`  👉 Output: `3` (Minus `-` operator string ko number me force coerce karta hai).
+       - `console.log(true + true)` 👉 Output: `2` (true boolean convert hokar 1 ban jata hai).
+       - `console.log(false + false)` 👉 Output: `0` (false 0 ban jata hai).
+       - `console.log(undefined + undefined)` 👉 Output: `NaN` (undefined convert hokar NaN banata hai aur NaN + NaN is NaN).
+       - `console.log(null + null)` 👉 Output: `0` (null coerce hokar 0 banta hai).
+       - `console.log(+'5')` 👉 Output: `5` (Unary plus string ko number me convert kar deta hai, fast explicit conversion).
+       - `console.log('5' == 5)` 👉 Output: `true` (Loose equality type coerce kar deti hai dono ko numbers me).
+       - `console.log('5' === 5)` 👉 Output: `false` (Strict equality check type badalne nahi deti).
+
+📝 Practice Tasks:
+   - Task: Predict standard outputs of `[] + {}` and `{} + []` in your console and understand why they behave that way!
+
+======================================================================================================

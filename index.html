@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Drawing Canvas & Toolbar</title>
+
+    <!-- Google Typography Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- FontAwesome 6 Core CSS Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Custom Premium Stylesheet -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-theme="light">
+
+    <!-- Infinite Grid Canvas Area -->
+    <div class="canvas-container" id="canvas-container">
+      <canvas id="drawing-canvas"></canvas>
+    </div>
+
+    <!-- Floating Top Toolbar Group (Matches Excalidraw / Screenshot) -->
+    <div class="top-header">
+      <div class="toolbar">
+        <!-- Lock Button -->
+        <button class="tool-btn" data-tool="lock" title="Keep Selected Tool Active">
+          <i class="fa-solid fa-lock-open"></i>
+        </button>
+
+        <div class="divider"></div>
+
+        <!-- Hand / Pan Tool -->
+        <button class="tool-btn" data-tool="hand" title="Hand (Pan canvas) - H / Space+Drag">
+          <i class="fa-regular fa-hand"></i>
+        </button>
+
+        <!-- Selection Pointer -->
+        <button class="tool-btn active" data-tool="selection" title="Selection Arrow - 1">
+          <i class="fa-solid fa-arrow-pointer"></i>
+          <span class="shortcut-hint">1</span>
+        </button>
+
+        <!-- Rectangle -->
+        <button class="tool-btn" data-tool="rect" title="Rectangle Tool - 2">
+          <i class="fa-regular fa-square"></i>
+          <span class="shortcut-hint">2</span>
+        </button>
+
+        <!-- Diamond -->
+        <button class="tool-btn" data-tool="diamond" title="Diamond Tool - 3">
+          <i class="fa-regular fa-square diamond-icon"></i>
+          <span class="shortcut-hint">3</span>
+        </button>
+
+        <!-- Circle -->
+        <button class="tool-btn" data-tool="circle" title="Circle Tool - 4">
+          <i class="fa-regular fa-circle"></i>
+          <span class="shortcut-hint">4</span>
+        </button>
+
+        <!-- Arrow -->
+        <button class="tool-btn" data-tool="arrow" title="Arrow Tool - 5">
+          <i class="fa-solid fa-arrow-right"></i>
+          <span class="shortcut-hint">5</span>
+        </button>
+
+        <!-- Line -->
+        <button class="tool-btn" data-tool="line" title="Line Tool - 6">
+          <i class="fa-solid fa-minus"></i>
+          <span class="shortcut-hint">6</span>
+        </button>
+
+        <!-- Pencil (Freehand) -->
+        <button class="tool-btn" data-tool="pencil" title="Pencil Freehand Drawing - 7">
+          <i class="fa-solid fa-pencil"></i>
+          <span class="shortcut-hint">7</span>
+        </button>
+
+        <!-- Text Tool -->
+        <button class="tool-btn" data-tool="text" title="Text Tool - 8">
+          <span class="text-icon-a">A</span>
+          <span class="shortcut-hint">8</span>
+        </button>
+
+        <!-- Image Upload Tool -->
+        <button class="tool-btn" data-tool="image" title="Insert Custom Image - 9">
+          <i class="fa-regular fa-image"></i>
+          <span class="shortcut-hint">9</span>
+        </button>
+
+        <!-- Eraser Tool -->
+        <button class="tool-btn" data-tool="eraser" title="Eraser Tool - 0">
+          <i class="fa-solid fa-eraser"></i>
+          <span class="shortcut-hint">0</span>
+        </button>
+
+        <div class="divider"></div>
+
+        <!-- Custom Stacked Shapes Shapes/Library Icon (Matches screenshot bottom shape) -->
+        <button class="tool-btn" data-tool="library" title="Insert Premade Structural Shapes (Library)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;">
+            <polygon points="12,3 7,11 17,11" />
+            <rect x="4" y="13" width="7" height="7" />
+            <circle cx="17.5" cy="16.5" r="3.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Top-Right Settings Controls (Theme, Export, Clear) -->
+    <div class="top-right-controls">
+      <button class="control-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
+        <i class="fa-solid fa-moon"></i>
+        <span class="tooltip">Toggle Mode</span>
+      </button>
+      <button class="control-btn" id="export-btn" title="Export drawing as PNG Image">
+        <i class="fa-solid fa-download"></i>
+        <span class="tooltip">Export PNG</span>
+      </button>
+      <button class="control-btn" id="clear-btn" title="Wipe Canvas Clean">
+        <i class="fa-solid fa-trash-can"></i>
+        <span class="tooltip">Clear Canvas</span>
+      </button>
+    </div>
+
+    <!-- Floating Canvas Style Properties Panel (Left Sidebar) -->
+    <div class="settings-panel" id="settings-panel">
+      <!-- Stroke Color Pickers -->
+      <div class="panel-section">
+        <div class="panel-title">Stroke Color</div>
+        <div class="color-picker-grid">
+          <div class="color-option active" style="background-color: #1e1e1e;" data-color="#1e1e1e" title="Charcoal"></div>
+          <div class="color-option" style="background-color: #ff5c5c;" data-color="#ff5c5c" title="Crimson"></div>
+          <div class="color-option" style="background-color: #00b894;" data-color="#00b894" title="Mint"></div>
+          <div class="color-option" style="background-color: #3c24b6;" data-color="#3c24b6" title="Indigo"></div>
+          <div class="color-option" style="background-color: #fdcb6e;" data-color="#fdcb6e" title="Gold"></div>
+          <div class="custom-color-input" title="Custom Spectrum Picker">
+            <input type="color" id="custom-color" value="#1e1e1e" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Fill Style options -->
+      <div class="panel-section" id="fill-section">
+        <div class="panel-title">Fill Background</div>
+        <div class="segmented-control">
+          <button class="segment-btn active" data-fill="transparent" title="No Fill Background">None</button>
+          <button class="segment-btn" data-fill="semi" title="Semi-Transparent Color Fill">Semi</button>
+          <button class="segment-btn" data-fill="solid" title="Solid Opaque Color Fill">Solid</button>
+        </div>
+      </div>
+
+      <!-- Stroke Width adjustments -->
+      <div class="panel-section" id="width-section">
+        <div class="panel-title">Stroke Thickness</div>
+        <div class="segmented-control">
+          <button class="segment-btn active" data-width="2" title="2px Line border">Thin</button>
+          <button class="segment-btn" data-width="4" title="4px Line border">Med</button>
+          <button class="segment-btn" data-width="6" title="6px Line border">Thick</button>
+        </div>
+      </div>
+
+      <!-- Stroke Line patterns -->
+      <div class="panel-section" id="pattern-section">
+        <div class="panel-title">Stroke Pattern</div>
+        <div class="segmented-control">
+          <button class="segment-btn active" data-pattern="solid" title="Solid Line border">Solid</button>
+          <button class="segment-btn" data-pattern="dashed" title="Dashed Line border">Dash</button>
+          <button class="segment-btn" data-pattern="dotted" title="Dotted Line border">Dot</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Bottom-Left Controls (Undo/Redo & Zoom Panels) -->
+    <div class="bottom-left-controls">
+      <button class="control-btn" id="undo-btn" title="Undo last action (Ctrl+Z)">
+        <i class="fa-solid fa-arrow-rotate-left"></i>
+        <span class="tooltip">Undo <kbd>Ctrl+Z</kbd></span>
+      </button>
+      <button class="control-btn" id="redo-btn" title="Redo reverted action (Ctrl+Y)">
+        <i class="fa-solid fa-arrow-rotate-right"></i>
+        <span class="tooltip">Redo <kbd>Ctrl+Y</kbd></span>
+      </button>
+      
+      <div class="divider"></div>
+
+      <!-- Zoom controller group -->
+      <button class="control-btn" id="zoom-out" title="Zoom Out (Scroll Down)">
+        <i class="fa-solid fa-minus"></i>
+      </button>
+      <div class="zoom-indicator" id="zoom-percent" title="Current Zoom Scale Factor">100%</div>
+      <button class="control-btn" id="zoom-in" title="Zoom In (Scroll Up)">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+      <button class="control-btn" id="zoom-reset" title="Reset Zoom scale to 100%">1:1</button>
+    </div>
+
+    <!-- Floating Bottom Status Bar (Replicates Excalidraw Screenshot precisely) -->
+    <div class="status-bar">
+      To move canvas, hold <kbd class="keycap">Scroll wheel</kbd> or <kbd class="keycap">Space</kbd> while dragging, or use the hand tool
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div class="toast" id="toast-notification">Ready!</div>
+
+    <!-- Preservation of original notes script for study references -->
+    <script src="./script.js" defer></script>
+    
+    <!-- Canvas Drawing Core Application scripts -->
+    <script src="./app.js" defer></script>
+  </body>
+</html>
